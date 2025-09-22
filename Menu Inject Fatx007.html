@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Menu Fatx007</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg-1: #05060a;
+    --bg-2: #0b0f1a;
+    --card: rgba(255,255,255,0.03);
+    --muted: #9aa4b2;
+    --accent-a: #00ffd1;
+    --accent-b: #6f7dff;
+    --accent-c: #ff3d81;
+    --glass: rgba(255,255,255,0.04);
+    --line: rgba(255,255,255,0.06);
+    --neon: 0 6px 24px rgba(111,125,255,0.14);
+    --success: #21ff8f;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+
+  /* page */
+  html,body{height:100%;margin:0;background:
+    radial-gradient(800px 600px at 10% 10%, rgba(111,125,255,0.06), transparent 6%),
+    radial-gradient(700px 500px at 90% 90%, rgba(0,255,209,0.03), transparent 8%),
+    linear-gradient(180deg,var(--bg-1), var(--bg-2));
+    color:#cfe7ff; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  }
+  /* subtle animated grid */
+  body::before{
+    content:"";
+    position:fixed; inset:0; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.01) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.01) 1px, transparent 1px);
+    background-size: 80px 80px, 80px 80px;
+    mix-blend-mode:overlay; opacity:0.6;
+    transform: translateZ(0);
+    animation: drift 14s linear infinite;
+  }
+  @keyframes drift{ from{transform:translateY(0)} to{transform:translateY(-40px)} }
+
+  .wrap{
+    max-width:420px; margin:22px auto; padding:18px;
+    backdrop-filter: blur(6px);
+  }
+
+  /* cards */
+  .card{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:14px;
+    padding:14px;
+    margin-bottom:12px;
+    border:1px solid var(--line);
+    box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+    position:relative;
+    overflow:hidden;
+  }
+  .card .glow{
+    position:absolute; right:-40px; top:-40px; width:180px; height:180px; filter:blur(60px); opacity:0.35;
+    background: radial-gradient(circle at 30% 30%, var(--accent-b), transparent 30%), radial-gradient(circle at 70% 70%, var(--accent-a), transparent 30%);
+    transform: rotate(25deg);
+    pointer-events:none;
+  }
+
+  .row {display:flex; align-items:center; justify-content:space-between;}
+  .row + .row{margin-top:12px}
+  h4.title{margin:0 0 6px 0; font-size:13px; color:#9fb6ff;}
+  .sub{font-size:12px; color:rgba(207,231,255,0.6); margin-top:6px;}
+  .muted-small{font-size:12px;color:rgba(207,231,255,0.6); margin-top:6px}
+
+  /* icon box */
+  .icon-box{width:46px; height:46px; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.03); box-shadow: var(--neon); }
+
+  .left-label{display:flex; align-items:center; gap:12px;}
+
+  /* Toggle */
+  .toggle{width:60px; height:34px; border-radius:22px; background:rgba(255,255,255,0.03); position:relative; padding:4px; box-sizing:border-box; transition: all .18s ease; border:1px solid var(--line); cursor:pointer;}
+  .toggle .knob{width:26px; height:26px; border-radius:50%; background:linear-gradient(180deg,#0f1724,#0b1220); box-shadow:0 6px 20px rgba(2,6,23,0.8), 0 0 14px rgba(0,0,0,0.5); transform:translateX(0); transition: transform .18s cubic-bezier(.2,.9,.2,1);}
+  .toggle.on{ background: linear-gradient(90deg, rgba(111,125,255,0.12), rgba(0,255,209,0.07)); box-shadow: var(--neon); border-color: rgba(111,125,255,0.28);}
+  .toggle.on .knob{ transform:translateX(26px); box-shadow:0 8px 30px rgba(111,125,255,0.18), 0 0 20px rgba(0,255,209,0.06); }
+
+  /* segmented control */
+  .segmented{display:flex; gap:8px; background:transparent; padding:6px; border-radius:10px; border:1px solid rgba(255,255,255,0.03); width:100%;}
+  .segmented button{flex:1; background:transparent; border:0; padding:10px 6px; border-radius:8px; font-weight:700; cursor:pointer; color:rgba(207,231,255,0.6); letter-spacing:0.6px;}
+  .segmented button.active{ background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); color: white; box-shadow: 0 14px 40px rgba(6,14,40,0.6); border:1px solid rgba(111,125,255,0.18); }
+
+  /* range */
+  input[type="range"]{-webkit-appearance:none; width:100%; height:28px; background:transparent;}
+  input[type="range"]::-webkit-slider-runnable-track{height:8px; background:linear-gradient(90deg, rgba(111,125,255,0.18), rgba(0,255,209,0.12)); border-radius:8px; border:1px solid rgba(255,255,255,0.03);}
+  input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none; margin-top:-8px; width:22px; height:22px; border-radius:12px; background:linear-gradient(180deg,#ffffff,#dfefff); border:3px solid rgba(0,0,0,0.6); box-shadow:0 8px 30px rgba(111,125,255,0.18);}
+  input[type="range"]::-moz-range-track{ height:8px; background:linear-gradient(90deg, rgba(111,125,255,0.18), rgba(0,255,209,0.12)); border-radius:8px;}
+  input[type="range"]::-moz-range-thumb{ width:22px; height:22px; border-radius:12px; background:linear-gradient(180deg,#ffffff,#dfefff); border:3px solid rgba(0,0,0,0.6);}
+
+  .section-title{font-weight:700; font-size:15px; color:#bfe7ff; margin-bottom:10px; font-family: 'Orbitron', sans-serif; letter-spacing:0.6px;}
+  .label-row{display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;}
+  .val-muted{font-size:13px;color:rgba(207,231,255,0.6)}
+
+  .plus-btn{width:38px; height:38px; border-radius:10px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.03); display:flex; align-items:center; justify-content:center; cursor:pointer; font-weight:800; box-shadow: 0 8px 26px rgba(6,14,40,0.6);}
+
+  .big-row{display:flex; gap:12px; margin-top:14px;}
+  .btn{flex:1; padding:12px; border-radius:12px; font-weight:800; border:0; cursor:pointer; font-family: 'Orbitron', sans-serif; letter-spacing:0.6px;}
+  .btn.blue{ background: linear-gradient(90deg, var(--accent-b), var(--accent-a)); color: #031226; box-shadow: 0 16px 50px rgba(99,110,255,0.12); border:1px solid rgba(255,255,255,0.04); }
+  .btn.outline{ background:transparent; color:#9fb6ff; border:1px solid rgba(255,255,255,0.04); box-shadow: none; }
+
+  /* inject message / toast */
+  #inject-msg{
+    margin-top:10px; font-weight:800; color:var(--success); display:none; align-items:center; gap:8px;
+    background: linear-gradient(90deg, rgba(33,255,143,0.08), rgba(111,125,255,0.03));
+    padding:10px; border-radius:10px; border:1px solid rgba(33,255,143,0.12);
+    box-shadow: 0 12px 40px rgba(33,255,143,0.06);
+  }
+  .tick{
+    width:20px; height:20px; border-radius:50%; background: linear-gradient(90deg,#13ff9e,#1dd1ff); display:inline-flex; align-items:center; justify-content:center; color:#021219; font-weight:800;
+    box-shadow: 0 8px 30px rgba(33,255,143,0.1);
+  }
+
+  /* small footer spacer */
+  .spacer{height:26px}
+
+  /* responsive */
+  @media (max-width:420px){.wrap{padding:12px;}}
+
+/* ---- Overrides: brighter switches and clearer segmented buttons ---- */
+.toggle .knob{
+  /* brighter, more neon knob for visibility */
+  background: linear-gradient(180deg,#e8ffff,#c6fbf2);
+  border: 2px solid rgba(0,255,209,0.28);
+  box-shadow: 0 10px 34px rgba(0,255,209,0.18), 0 0 20px rgba(111,125,255,0.06);
+}
+.toggle.on{
+  /* more luminous track when ON */
+  background: linear-gradient(90deg, rgba(0,255,209,0.18), rgba(111,125,255,0.16));
+  border-color: rgba(0,255,209,0.42);
+  box-shadow: 0 10px 40px rgba(0,255,209,0.06);
+}
+.toggle.on .knob{
+  /* full glow when active */
+  background: linear-gradient(180deg,#ffffff,#e8ffff);
+  border: 2px solid rgba(255,255,255,0.65);
+  box-shadow: 0 12px 44px rgba(0,255,209,0.22), 0 0 26px rgba(111,125,255,0.08);
+}
+
+/* make segmented button labels more readable by default */
+.segmented button{ color: rgba(207,231,255,0.9); }
+
+/* Specific high-contrast active styles for the user's requested buttons */
+#mode-sensi button[data-mode="thuong"].active{
+  background: linear-gradient(90deg, rgba(0,255,209,0.96), rgba(0,240,200,0.9));
+  color: #031226;
+  border-color: rgba(0,255,209,0.32);
+  box-shadow: 0 16px 50px rgba(0,255,209,0.06);
+}
+#mode-sensi button[data-mode="cao"].active{
+  background: linear-gradient(90deg, rgba(111,125,255,0.96), rgba(170,140,255,0.9));
+  color: #031226;
+  border-color: rgba(111,125,255,0.28);
+  box-shadow: 0 16px 50px rgba(111,125,255,0.08);
+}
+
+/* Aim segmented: Neck (teal/cyan), Head (vibrant pink) */
+#mode-aim button[data-aim="neck"].active{
+  background: linear-gradient(90deg, rgba(0,255,209,0.96), rgba(0,220,190,0.88));
+  color: #031226;
+  border-color: rgba(0,255,209,0.32);
+  box-shadow: 0 16px 48px rgba(0,255,209,0.06);
+}
+#mode-aim button[data-aim="head"].active{
+  background: linear-gradient(90deg, rgba(255,61,129,0.96), rgba(255,110,160,0.9));
+  color: #031226;
+  border-color: rgba(255,61,129,0.28);
+  box-shadow: 0 16px 48px rgba(255,61,129,0.06);
+}
+
+/* keep non-active look but slightly brighter for legibility */
+#mode-sensi button, #mode-aim button{ color: rgba(207,231,255,0.9); }
+
+
+/* ---- Toggle alignment fix (absolute positioning to avoid shift/overflow) ---- */
+.toggle{
+  position:relative;
+  padding:6px;               /* ensure space for knob */
+  box-sizing:border-box;
+  height:36px;               /* consistent height */
+  min-width:60px;
+  overflow:visible;
+  display:inline-block;
+}
+
+/* define knob size with variables to keep it adaptable */
+.toggle .knob{
+  position:absolute;
+  top:50%;
+  left:6px;                  /* start offset */
+  transform: translate(0, -50%);
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  transition: left .18s cubic-bezier(.2,.9,.2,1), transform .18s cubic-bezier(.2,.9,.2,1);
+  box-sizing:border-box;
+}
+
+/* when ON, place knob at the right edge but fully inside the track */
+.toggle.on .knob{
+  left: calc(100% - 6px - 24px); /* 100% - padding - knob width */
+  transform: translate(0, -50%);
+}
+
+/* ensure the visual track remains centered vertically */
+.toggle{
+  display:inline-block;
+  vertical-align: middle;
+}
+
+/* small tweak: slightly larger clickable area */
+.toggle{padding:6px;}
+
+
+/* ---- Container visibility boost (cards) ---- */
+.card{
+  /* stronger, more contrasted gaming panel */
+  background: linear-gradient(180deg, rgba(8,14,24,0.92), rgba(6,10,18,0.88));
+  border-radius:14px;
+  padding:14px;
+  margin-bottom:12px;
+  border:1px solid rgba(255,255,255,0.04);
+  box-shadow:
+    0 10px 40px rgba(6,14,40,0.6), /* depth */
+    0 0 36px rgba(111,125,255,0.03) inset; /* subtle inner cool glow */
+  position:relative;
+  overflow:hidden;
+  backdrop-filter: blur(8px) saturate(120%);
+}
+
+/* subtle left neon accent to make cards pop from background */
+.card::before{
+  content: "";
+  position: absolute;
+  left: 0; top: 0;
+  width: 4px; height: 100%;
+  border-top-left-radius:14px;
+  border-bottom-left-radius:14px;
+  background: linear-gradient(180deg, rgba(0,255,209,0.22), rgba(111,125,255,0.18));
+  pointer-events: none;
+  box-shadow: 0 8px 24px rgba(0,255,209,0.03);
+}
+
+/* slightly lift icon-box contrast */
+.icon-box{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.015));
+  border:1px solid rgba(111,125,255,0.06);
+  box-shadow: 0 10px 36px rgba(111,125,255,0.04);
+}
+
+/* make card titles a bit brighter */
+.section-title, h4.title { color: #d7eeff; }
+
+
+/* ---- Stronger container/card spotlight for higher contrast (v5) ---- */
+.card{
+  /* darker but higher contrast gradient to separate from page background */
+  background: linear-gradient(180deg, rgba(12,20,34,0.94), rgba(8,12,22,0.92));
+  border: 1px solid rgba(111,125,255,0.28);
+  box-shadow:
+    0 28px 80px rgba(2,8,28,0.75),    /* deep outer shadow for lift */
+    inset 0 1px 0 rgba(255,255,255,0.02); /* subtle inner light */
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  border-radius:16px;
+  position:relative;
+  overflow:visible;
+  transition: transform .28s cubic-bezier(.2,.9,.2,1), box-shadow .28s;
+}
+
+/* neon accent stripe on the left to make cards pop */
+.card::before{
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 12px;
+  bottom: 12px;
+  width:4px;
+  border-radius:4px;
+  background: linear-gradient(180deg, rgba(0,255,209,0.95), rgba(111,125,255,0.9));
+  filter: blur(8px);
+  opacity:0.95;
+  pointer-events:none;
+  box-shadow: 0 8px 30px rgba(111,125,255,0.06), 0 6px 18px rgba(0,255,209,0.06);
+}
+
+/* stronger hover lift */
+.card:hover{
+  transform: translateY(-8px);
+  box-shadow:
+    0 40px 120px rgba(2,8,28,0.82),
+    inset 0 1px 0 rgba(255,255,255,0.03);
+}
+
+/* slightly brighten text and icon contrast inside card for legibility */
+.card .icon-box svg path, .card .icon-box circle {
+  stroke: #dbf4ff;
+}
+.card .section-title, .card .title, .card .muted-small{
+  color: #e8f7ff;
+}
+
+/* reduce global body grid opacity so cards stand out even more */
+body::before{ opacity:0.36; }
+
+/* subtle spotlight on active card (if toggled .on on .card) */
+.card.active{
+  box-shadow:
+    0 48px 140px rgba(2,8,28,0.86),
+    inset 0 1px 0 rgba(255,255,255,0.04);
+  transform: translateY(-10px) scale(1.01);
+}
+
+/* ensure toast still sits above accent stripe */
+#inject-msg{ z-index: 6; position: relative; }
+
+</style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- Card 1 -->
+    <div class="card">
+      <div class="glow" aria-hidden></div>
+      <div class="row" style="align-items:flex-start;">
+        <div style="flex:1;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div class="icon-box" aria-hidden>
+              <!-- circuit-like icon -->
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden>
+                <path d="M12 3v3" stroke="#bfe7ff" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M12 18v3" stroke="#bfe7ff" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M4 8h3" stroke="#bfe7ff" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M17 8h3" stroke="#bfe7ff" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M7 16h10" stroke="#bfe7ff" stroke-width="1.6" stroke-linecap="round"/>
+                <circle cx="12" cy="11.5" r="2.2" stroke="#bfe7ff" stroke-width="1.4"/>
+              </svg>
+            </div>
+            <div>
+              <div style="font-weight:800; font-size:15px; color:#cfe7ff;">Advance Mode</div>
+              <div class="muted-small">Developer: <span style="color:rgba(111,125,255,0.9); font-weight:700;">Fatx007</span></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="toggle" id="tog-unlock" role="switch" aria-checked="false" title="Bật/Tắt">
+            <div class="knob" aria-hidden></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card">
+      <div class="glow" aria-hidden style="right:auto; left:-40px; top:-40px; transform:rotate(-10deg)"></div>
+      <div class="row">
+        <div class="left-label">
+          <div style="font-size:15px;color:#cfe7ff;font-weight:800;">Screen Touch</div>
+        </div>
+        <div>
+          <div class="toggle" id="tog-sensi" role="switch" aria-checked="false">
+            <div class="knob" aria-hidden></div>
+          </div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px;">
+        <div class="left-label">
+          <div style="font-size:15px;color:#cfe7ff;font-weight:800;">Aimlock</div>
+        </div>
+        <div>
+          <div class="toggle" id="tog-nhetam" role="switch" aria-checked="false">
+            <div class="knob" aria-hidden></div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:14px;">
+        <div class="section-title">Performance</div>
+        <div class="segmented" id="mode-sensi">
+          <button class="active" data-mode="thuong">THƯỜNG</button>
+          <button data-mode="cao">CAO</button>
+        </div>
+        <div class="sub" style="margin-top:8px;">Đang chọn: <span id="sel-mode">THƯỜNG</span></div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card">
+      <div class="section-title">Sensi Mode</div>
+      <div class="label-row">
+        <div class="val-muted">Giá trị hiện tại:</div>
+        <div style="font-weight:800; color:#fff" id="val1">0.00</div>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <div style="flex:1;">
+          <input type="range" id="r1" min="0" max="1" step="0.01" value="0.00">
+        </div>
+        <div class="plus-btn" onclick="increment('r1',0.01)">＋</div>
+      </div>
+
+      <hr style="border:none;height:12px;background:transparent">
+
+      <div class="section-title">Aimlock Mode</div>
+      <div class="label-row">
+        <div class="val-muted">Giá trị hiện tại:</div>
+        <div style="font-weight:800; color:#fff" id="val2">0.00</div>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <div style="flex:1;">
+          <input type="range" id="r2" min="0" max="1" step="0.01" value="0.00">
+        </div>
+        <div class="plus-btn" onclick="increment('r2',0.01)">＋</div>
+      </div>
+
+      <hr style="border:none;height:12px;background:transparent">
+
+      <div class="section-title">Exactly</div>
+      <div class="label-row">
+        <div class="val-muted">Giá trị hiện tại:</div>
+        <div style="font-weight:800; color:#fff" id="val3">0.00</div>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <div style="flex:1;">
+          <input type="range" id="r3" min="0" max="1" step="0.01" value="0.00">
+        </div>
+        <div class="plus-btn" onclick="increment('r3',0.01)">＋</div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="card">
+      <div class="section-title">Drag Mode</div>
+      <div class="segmented" id="mode-aim" style="margin-bottom:8px;">
+        <button class="active" data-aim="neck">Neck</button>
+        <button data-aim="head">Head</button>
+      </div>
+      <div class="sub">Đang chọn: <span id="sel-aim">Neck</span></div>
+
+      <div class="big-row" style="margin-top:16px;">
+        <button class="btn blue" id="btn-1">
+          <!-- lightning icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:middle; margin-right:8px;" aria-hidden>
+            <path d="M13 2L3 14h7l-1 8L21 10h-7l-0 0z" fill="#021226"/>
+          </svg>
+          Inject Code
+        </button>
+      </div>
+
+      <!-- Thông báo hiển thị dưới nút -->
+      <div id="inject-msg" role="status" aria-live="polite">
+        <span class="tick">✓</span>
+        <div style="margin-left:8px;">
+          <div style="font-weight:900; color:var(--success)">Inject Successful</div>
+          <div style="font-size:12px; color:rgba(255,255,255,0.6)">Done</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="spacer"></div>
+  </div>
+
+<script>
+  // existing behavior with small UX improvements (animation)
+  function makeToggle(id){
+    const el = document.getElementById(id);
+    el.addEventListener('click', ()=> {
+      el.classList.toggle('on');
+      el.setAttribute('aria-checked', el.classList.contains('on'));
+      // small pulse
+      if(el.classList.contains('on')){
+        el.animate([{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}], {duration:220});
+      }
+    });
+  }
+  ['tog-unlock','tog-sensi','tog-nhetam'].forEach(makeToggle);
+
+  function setupSegment(parentId, selectorDisplayId){
+    const parent = document.getElementById(parentId);
+    if(!parent) return;
+    [...parent.querySelectorAll('button')].forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        parent.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        const txt = btn.textContent.trim();
+        if(selectorDisplayId){
+          document.getElementById(selectorDisplayId).textContent = txt;
+        }
+        // subtle feedback
+        btn.animate([{transform:'translateY(0)'},{transform:'translateY(-4px)'},{transform:'translateY(0)'}], {duration:220});
+      });
+    });
+  }
+  setupSegment('mode-sensi','sel-mode');
+  setupSegment('mode-aim','sel-aim');
+
+  function formatVal(v){ return parseFloat(v).toFixed(2); }
+  function attachRange(id, displayId){
+    const r = document.getElementById(id);
+    const d = document.getElementById(displayId);
+    if(!r||!d) return;
+    d.textContent = formatVal(r.value);
+    r.addEventListener('input', ()=> d.textContent = formatVal(r.value));
+  }
+  attachRange('r1','val1');
+  attachRange('r2','val2');
+  attachRange('r3','val3');
+
+  function increment(rangeId, step){
+    const r = document.getElementById(rangeId);
+    if(!r) return;
+    const v = Math.min(parseFloat(r.max), Math.max(parseFloat(r.min), parseFloat((parseFloat(r.value)+step).toFixed(3))));
+    r.value = v;
+    r.dispatchEvent(new Event('input'));
+  }
+
+  // inject button hiển thị dòng chữ with animated toast
+  document.getElementById('btn-1').addEventListener('click', ()=> {
+    const msg = document.getElementById('inject-msg');
+    msg.style.display = 'flex';
+    msg.style.alignItems = 'center';
+    msg.style.opacity = '0';
+    msg.style.transform = 'translateY(6px)';
+    // animate in
+    msg.animate([{opacity:0, transform:'translateY(6px)'},{opacity:1, transform:'translateY(0)'}], {duration:300, easing:'cubic-bezier(.2,.9,.2,1)'});
+    msg.style.opacity = '1';
+    msg.style.transform = 'translateY(0)';
+    // small glow pulse on tick
+    const tick = msg.querySelector('.tick');
+    if(tick){
+      tick.animate([{transform:'scale(.9)'},{transform:'scale(1.08)'},{transform:'scale(1)'}], {duration:420});
+    }
+    // auto-hide after 3.5s
+    clearTimeout(window._inject_to);
+    window._inject_to = setTimeout(()=> {
+      if(!msg) return;
+      msg.animate([{opacity:1, transform:'translateY(0)'},{opacity:0, transform:'translateY(8px)'}], {duration:260});
+      setTimeout(()=> msg.style.display='none', 260);
+    }, 3500);
+  });
+
+  document.querySelectorAll('.toggle').forEach(t => {
+    t.tabIndex = 0;
+    t.addEventListener('keydown', e => {
+      if(e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); t.click(); }
+    });
+  });
+</script>
+</body>
+</html>
